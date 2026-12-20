@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public profile and reselling stats for an authenticated flipper.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name",
+          "maxLength": 80
+        },
+        "currentBalance": {
+          "type": "number",
+          "description": "Current reselling bankroll in USD"
+        },
+        "currentFlip": {
+          "type": "number",
+          "description": "Active flip tier from 1 to 10"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": ["uid", "displayName", "currentBalance", "currentFlip", "updatedAt"]
+    },
+    "ProductDeal": {
+      "title": "ProductDeal",
+      "description": "A physical product arbitrage deal sourced from a wholesaler, liquidation bin, or retail clearance to flip on eBay or Amazon.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who saved this deal",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Product name and brand",
+          "maxLength": 140
+        },
+        "sourceStore": {
+          "type": "string",
+          "description": "Wholesaler or retail clearance source (e.g. Walmart Clearance, B-Stock Wholesale, Target Closeout)",
+          "maxLength": 100
+        },
+        "targetMarketplace": {
+          "type": "string",
+          "description": "Resale marketplace (eBay, Amazon, Local)",
+          "enum": ["eBay", "Amazon", "Local", "Mercari"],
+          "maxLength": 32
+        },
+        "buyCost": {
+          "type": "number",
+          "description": "Unit buy cost in USD"
+        },
+        "resellPrice": {
+          "type": "number",
+          "description": "Expected resale price on eBay or Amazon in USD"
+        },
+        "estimatedProfit": {
+          "type": "number",
+          "description": "Net profit after marketplace fees and shipping"
+        },
+        "status": {
+          "type": "string",
+          "description": "Deal lifecycle status",
+          "enum": ["scouted", "purchased", "listed", "sold"],
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sourceStore",
+        "targetMarketplace",
+        "buyCost",
+        "resellPrice",
+        "estimatedProfit",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user reselling bankroll and flip state"
+    },
+    "/deals/{dealId}": {
+      "schema": { "$ref": "#/entities/ProductDeal" },
+      "description": "Saved wholesale and clearance product arbitrage deals"
+    }
+  }
+}

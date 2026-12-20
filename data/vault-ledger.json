@@ -1,0 +1,57 @@
+{
+  "version": "1.2.0",
+  "currentBalance": 160,
+  "currentFlip": 5,
+  "lockedSteps": {
+    "1": true
+  },
+  "lockedStepTimestamps": {
+    "1": "2026-11-27T00:50:17.613Z"
+  },
+  "checklist": {
+    "1": true
+  },
+  "salesCount": 2,
+  "verifiedSales": [
+    {
+      "sale_id": "amz_order_mwgsaczw_2",
+      "flipNumber": 1,
+      "timestamp": "2026-11-14T19:13:36.332Z",
+      "amount": 8.5,
+      "source": "stripe",
+      "productTitle": "Wholesale Liquidation Bin Store ($2 Bin Day) → Amazon & eBay",
+      "buyerEmailMask": "prime_shopper***@marketplace.amazon.com",
+      "verified": true,
+      "signatureHash": "51f2d387411c7e3d"
+    },
+    {
+      "sale_id": "amz_order_mwgs9510_1",
+      "flipNumber": 1,
+      "timestamp": "2026-11-14T19:12:39.349Z",
+      "amount": 8.5,
+      "source": "stripe",
+      "productTitle": "Wholesale Liquidation Bin Store ($2 Bin Day) → Amazon & eBay",
+      "buyerEmailMask": "resell_buyer92***@members.ebay.com",
+      "verified": true,
+      "signatureHash": "119b88d61f57578f"
+    }
+  ],
+  "flipLog": [
+    {
+      "flipNumber": 1,
+      "day": 1,
+      "balanceBefore": 10,
+      "balanceAfter": null,
+      "targetBalance": 20,
+      "playTitle": "50 AI Prompts for Solo Founders ($7 on Gumroad)",
+      "playCategory": "Digital Product Launch",
+      "result": "PENDING",
+      "timeTakenHours": 3.5,
+      "contentPosted": true,
+      "notes": "Hermes Agent advised keeping the $10 cash untouched as safety margin and launching a zero-capital digital asset to generate $21 from 3 sales.",
+      "fullPlan": "Gumroad listing active at $7. 5 categories of prompts.",
+      "hermesStateHash": "hms_ckpt_9a8f27e4b109_f1"
+    }
+  ],
+  "lastUpdated": "2026-11-27T00:50:17.613Z"
+}

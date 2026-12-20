@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --obsidian-canvas: #0A0C10;
+    --obsidian-rail: #0F1218;
+    --obsidian-surface: #141821;
+    --obsidian-elevated: #1A1F2B;
+    --obsidian-recessed: #0D1016;
+    --obsidian-hairline: #232936;
+    --obsidian-hairline-strong: #353F54;
+    --ink-primary: #F3F5F8;
+    --ink-secondary: #9AA5B8;
+    --ink-muted: #7C879B;
+    --accent-signal: #B8F25A;
+    --accent-signal-hover: #C8F776;
+    --accent-amber: #F0B45A;
+    --accent-coral: #F26C60;
+    --accent-cobalt: #7EB4FF;
+  }
+
+  html {
+    background-color: #0A0C10;
+    color: #F3F5F8;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0A0C10;
+    color: #F3F5F8;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.024em;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Crisp dark precision scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0C10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232936;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #353F54;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #B8F25A;
+    outline-offset: 2px;
+  }
+}
+
+/* Obsidian Precision Surface System (Single-Elevation Depth) */
+.manifest-sheet {
+  background-color: #141821;
+  border: 1px solid #232936;
+  color: #F3F5F8;
+}
+
+.manifest-tray {
+  background-color: #0D1016;
+  border: 1px solid #232936;
+  color: #F3F5F8;
+}
+
+.manifest-btn-primary {
+  background-color: #B8F25A;
+  color: #0A0C10;
+  font-weight: 700;
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.manifest-btn-primary:hover {
+  background-color: #C8F776;
+}
+
+.manifest-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.manifest-btn-ink {
+  background-color: #1E2635;
+  color: #F3F5F8;
+  border: 1px solid #334056;
+  font-weight: 600;
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.manifest-btn-ink:hover {
+  background-color: #283346;
+  border-color: #465773;
+}
+
+.manifest-btn-ink:active {
+  transform: scale(0.985);
+}
+
+.manifest-btn-ink:disabled {
+  background-color: #141821;
+  border-color: #232936;
+  color: #6B778C;
+}
+
+.manifest-btn-secondary {
+  background-color: #141821;
+  color: #F3F5F8;
+  border: 1px solid #2D3547;
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.manifest-btn-secondary:hover {
+  border-color: #B8F25A;
+  background-color: #1A1F2B;
+}
+
+/* Subtle dot-matrix architectural instrument field on open viewport */
+.manifest-drafting-grid {
+  background-color: #0A0C10;
+  background-image: radial-gradient(rgba(184, 242, 90, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Compositor-only precision shimmer for interactive loading skeletons */
+@keyframes obsidianSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.obsidian-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #1A1F2B;
+}
+
+.obsidian-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 242, 90, 0.08) 50%,
+    transparent 100%
+  );
+  animation: obsidianSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes obsidianScanLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.obsidian-scan-beam {
+  animation: obsidianScanLine 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes stampPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 242, 90, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(184, 242, 90, 0);
+  }
+}
+
+.sale-threshold-pulse {
+  animation: stampPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .obsidian-skeleton::after,
+  .obsidian-scan-beam,
+  .sale-threshold-pulse {
+    animation: none !important;
+  }
+}
+
+/* Normalize legacy surface classes into Obsidian Precision */
+.vault-obsidian-surface,
+.glass-panel,
+.glass-panel-elevated {
+  background-color: #141821;
+  border: 1px solid #232936;
+  color: #F3F5F8;
+  box-shadow: none;
+}
+
+.vault-card-recessed {
+  background-color: #0D1016;
+  border: 1px solid #232936;
+  color: #F3F5F8;
+}
+
+.vault-gold-bezel {
+  background-color: #B8F25A;
+  color: #0A0C10;
+}
+
+.vault-gold-bezel:hover {
+  background-color: #C8F776;
+}
+
+/* Dark theme native select options */
+select option {
+  background-color: #141821;
+  color: #F3F5F8;
+}
+
+/* Print-friendly Strategy Document Overrides */
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

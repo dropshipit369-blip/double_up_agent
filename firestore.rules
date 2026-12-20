@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Blueprint Validation Helpers
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'currentBalance', 'currentFlip', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'currentBalance', 'currentFlip', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.currentBalance is number && data.currentBalance >= 0 && data.currentBalance <= 10000000
+        && data.currentFlip is number && data.currentFlip >= 1 && data.currentFlip <= 20
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidProductDeal(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'sourceStore', 'targetMarketplace', 'buyCost', 'resellPrice', 'estimatedProfit', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'sourceStore', 'targetMarketplace', 'buyCost', 'resellPrice', 'estimatedProfit', 'status', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.sourceStore is string && data.sourceStore.size() >= 1 && data.sourceStore.size() <= 100
+        && data.targetMarketplace is string && data.targetMarketplace.size() <= 32 && data.targetMarketplace in ['eBay', 'Amazon', 'Local', 'Mercari']
+        && data.buyCost is number && data.buyCost >= 0 && data.buyCost <= 100000
+        && data.resellPrice is number && data.resellPrice >= 0 && data.resellPrice <= 200000
+        && data.estimatedProfit is number && data.estimatedProfit >= -100000 && data.estimatedProfit <= 200000
+        && data.status is string && data.status.size() <= 24 && data.status in ['scouted', 'purchased', 'listed', 'sold']
+        && data.createdAt is timestamp;
+    }
+
+    // Collection: /users/{userId}
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidUserProfile(incoming());
+      allow update: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'currentBalance', 'currentFlip', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Collection: /deals/{dealId}
+    match /deals/{dealId} {
+      allow get: if isSignedIn() && isValidId(dealId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(dealId) && isValidProductDeal(incoming()) && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(dealId) && isValidProductDeal(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && existing().status != 'sold'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'resellPrice', 'estimatedProfit']);
+      allow delete: if isSignedIn() && isValidId(dealId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://nousresearch.com/hermes/agent.schema.json",
+  "framework": "Hermes Agent",
+  "organization": "Nous Research",
+  "version": "1.0.0",
+  "engine": {
+    "execution_loop": "react_autonomous",
+    "state_backend": "sqlite",
+    "state_db_path": "~/.hermes/state.db",
+    "checkpoint_interval": "step",
+    "max_iterations_per_turn": 8,
+    "memory_retrieval": {
+      "strategy": "hybrid_vector_kv",
+      "history_window": 20
+    }
+  },
+  "models": {
+    "default_family": "nousresearch/hermes-3",
+    "providers": {
+      "nous": {
+        "base_url": "https://api.nousresearch.com/v1",
+        "api_key_env": "NOUS_API_KEY"
+      }
+    }
+  },
+  "agents": {
+    "cluster_name": "doubling-project",
+    "list": [
+      {
+        "id": "strategist",
+        "name": "Strategist (Director)",
+        "default": true,
+        "model": "nousresearch/hermes-3-llama-3.1-405b",
+        "temperature": 0.3,
+        "system_prompt_file": "workspaces/strategist/AGENTS.md",
+        "soul_file": "workspaces/strategist/SOUL.md",
+        "tools": [
+          "read_file",
+          "write_file",
+          "query_sqlite_state",
+          "dispatch_subagent",
+          "create_execution_checkpoint"
+        ]
+      },
+      {
+        "id": "scout",
+        "name": "Scout (Opportunity Researcher)",
+        "model": "nousresearch/hermes-3-llama-3.1-70b",
+        "temperature": 0.6,
+        "system_prompt_file": "workspaces/scout/AGENTS.md",
+        "soul_file": "workspaces/scout/SOUL.md",
+        "tools": [
+          "web_search",
+          "web_scrape",
+          "filter_evidence",
+          "write_scout_memo"
+        ]
+      },
+      {
+        "id": "analyst",
+        "name": "Analyst (Risk Gate)",
+        "model": "nousresearch/hermes-3-llama-3.1-70b",
+        "temperature": 0.1,
+        "system_prompt_file": "workspaces/analyst/AGENTS.md",
+        "soul_file": "workspaces/analyst/SOUL.md",
+        "tools": [
+          "score_risk_matrix",
+          "verify_downside_cap",
+          "enforce_ethics_gate"
+        ]
+      },
+      {
+        "id": "chronicle",
+        "name": "Chronicle (Storyteller)",
+        "model": "nousresearch/hermes-3-llama-3.1-8b",
+        "temperature": 0.7,
+        "system_prompt_file": "workspaces/chronicle/AGENTS.md",
+        "soul_file": "workspaces/chronicle/SOUL.md",
+        "tools": [
+          "format_tiktok_script",
+          "generate_x_thread",
+          "build_ascii_scoreboard"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Doubling Agent — $10 to $10,000 AI Challenge",
+  "description": "4-agent Hermes team (Strategist, Scout, Analyst, Chronicle) powered by Nous Research that researches, evaluates, and executes optimal 24-hour doubling plays from $10 to $10,000 with SQLite state persistence and viral content generation.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
